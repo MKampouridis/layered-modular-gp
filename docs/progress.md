@@ -16,6 +16,8 @@ Correction, 3 December: the seven A6 runs were not running. The CERES queue was 
 
 G2 read on 3 December from reports/wp2-screening/g2.txt: FAIL. A5 beats A1 at two or more budgets on 10 of 52 tasks; the gate needed 26. The prediction recorded above (a pass) was wrong. Exploratory, from the same runs: by the same test A4 beats A1 on 44 of 52 tasks, with a median error about 8 times lower from 1e9 up, at R = 1 as much as at R >= 2; A6-inputs wins 15 tasks and A6 12; A1's error falls 1.7 to 2 times per tenfold compute up to 1e11, with no plateau; on parity A2 dominates (parity-8: 9 of 10 solved at 1e9, A5 none at any budget). Next, exploratory and chosen after seeing these results: the two readout controls on the existing tasks, before G2b.
 
+Rule change (Michael, 3 December): Claude submits and monitors CERES jobs for this project, within the limits in ~/code/GP_STATUS.md. This replaces "Michael submits all jobs".
+
 ## 11 November 2026 — SRBench G1 check done (G1 re-run closed); tuning complete; screening ready
 
 **SRBench sanity check, A1 (CERES, commit `af8ec83`, job 2869804).** 50 runs, clean logs: 10 per dataset, pop 1000 × 500 generations = 500k evaluations (SRBench's cap). Values are median test R², against the medians of the published SRBench black-box results. Results are in `results/g1_srbench/`.

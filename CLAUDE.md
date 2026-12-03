@@ -48,6 +48,7 @@ Report the numbers in `docs/progress.md`, then stop.
 
 ## Hard rules
 
+- **CERES jobs (3 December 2026).** Claude submits and monitors CERES jobs for this project, within the limits and model rules at the top of ~/code/GP_STATUS.md. This replaces "Michael submits all jobs" (and "ask the PI before connecting to CERES") wherever this file or the docs say otherwise.
 - Python only. Vectorise evaluation over training cases with NumPy; add Numba only where profiling shows a need.
 - No paid compute or services. Large runs go to Essex's CERES cluster.
 - Michael submits all CERES jobs. Before writing job scripts, ask him which scheduler and environment CERES uses. Tell him exactly what you need to know and give him the terminal commands, both to find it out and to submit.
