@@ -1,5 +1,17 @@
 # Progress
 
+## 3 December 2026 — decisions taken before the screening was read
+
+Decided by Claude (Fable 5.2) under Michael's delegation, after a review of the three projects. Recorded before any result of the WP2 screening was read.
+
+- G2 is applied exactly as written (docs/wp2-design.md section 6). The seven long A6 runs are left to finish, and no run is dropped from any analysis.
+- G2 on these tasks cannot settle the reuse claim. The 16 screening functions need at most about 135 tree nodes (cap 500), and only 13 of their 60 intermediate results are read more than once. A5 and A6 modules take no arguments, so they cannot share the tasks' repeated sub-functions. G2 therefore measures modular search on small layered targets.
+- A second screening, G2b, is the go/no-go for the reuse and scaling claims: the same test and arm rule, on new tasks in which each intermediate result feeds several higher units, so that the tree form passes 500 nodes while the shared form stays small. Half of the new targets are not sums.
+- [flag: fairness] From G2b on there are two size regimes. Main: every arm is capped on stored size, and tree GP is also run at the modular arms' expanded size (A1-size). The expanded-size cap is kept as the conservative regime and reported alongside.
+- From G2b on: two readout controls (independent trees with A4's readout; A5 with A4's readout), at least three function instances per cell with the instance as the unit of analysis, and seeds the screening did not use.
+- Predictions: G2 passes (about two chances in three); A4 has the lowest error on most tasks whose target is a sum; A5's gain over A1 is unrelated to how much sharing a target contains.
+- Summary tables and report text are committed under reports/<campaign>/ from now on. Run records and data are not.
+
 ## 11 November 2026 — SRBench G1 check done (G1 re-run closed); tuning complete; screening ready
 
 **SRBench sanity check, A1 (CERES, commit `af8ec83`, job 2869804).** 50 runs, clean logs: 10 per dataset, pop 1000 × 500 generations = 500k evaluations (SRBench's cap). Values are median test R², against the medians of the published SRBench black-box results. Results are in `results/g1_srbench/`.
