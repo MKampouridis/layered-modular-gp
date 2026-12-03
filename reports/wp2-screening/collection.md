@@ -7,7 +7,7 @@ Collected 3 December 2026 from CERES (`configs/wp2/screening.yaml`, results in `
 - Planned: 18,720.
 - Finished: 18,713 (`batch_tasks.py status`: "18720 tasks, 18713 done, 7 to do").
 - Still going: none. `qstat -u mkampo` on CERES shows no jobs.
-- Not finished: 7, all arm A6 or A6-inputs. By arm, the finished runs are A1 2,080, A2 2,080, A3 2,080, A3-lb1 2,080, A3-lbmax 2,080, A4 2,080, A5 2,080, A6 2,079, A6-inputs 2,074 (2,080 planned for each). All A1 and A5 runs are finished.
+- Not finished at the first collection: 7, all arm A6 or A6-inputs (rerun and collected later; see "Second collection"). By arm, the finished runs are A1 2,080, A2 2,080, A3 2,080, A3-lb1 2,080, A3-lbmax 2,080, A4 2,080, A5 2,080, A6 2,079, A6-inputs 2,074 (2,080 planned for each). All A1 and A5 runs are finished.
 
 ## Collection steps
 
@@ -51,3 +51,27 @@ Task numbers are SGE array elements; task N is run index N−1 of the config (th
 
 - The seven runs above stopped without any SGE exit record, which is not what the decision entry of 3 December assumed ("left to finish"); see the correction in `docs/progress.md`.
 - `git_dirty` is True for all 18,713 runs. `git status --short` on CERES shows one entry, an untracked file named `Should` in the repository folder. I did not check whether that is what sets the flag, and I changed nothing.
+
+## Second collection, after the reruns (3 December 2026)
+
+- All seven reruns (jobs 2871710–2871716, below) left the queue by 22:57 UTC. `qacct`: `failed` 0 and `exit_status` 0 for each; hosts compute-3-16, 3-13, 0-24, 1-39, 1-37, 3-16, 3-13; ends between 19:47:29 (task 17794, 69 s, it was nearly finished) and 22:51:06 (task 18204, 11,086 s).
+- Each log now has three lines (start, a JSON result line, "done"); none contains `Traceback`, `Error` or `Killed`. Each of the seven run folders now holds `final.json`, `final.parquet` and `generations.parquet`, and no `RUNNING` lock.
+- `scripts/ceres/batch_tasks.py status configs/wp2/screening.yaml --out results/screening`: "18720 tasks, 18720 done, 0 to do".
+- `run_local.py ... --collect --out results/screening` on the login node: 96 s, "collected 18720 runs -> results/screening/screening_final.parquet". The rsync brought 18,720 `final.parquet` files to this server.
+- `final_runs.csv.gz` is replaced by the new collection: 18,720 rows, 2,080 per arm; all record commit 30ef77c and `git_dirty` True.
+- `make_screening.py g2` (19 s, exit 0) gives output identical to `g2.txt`, byte for byte, so `g2.txt` is unchanged. G2 reads only arms A1 and A5, which were complete before.
+- Unexpected, not followed up: the modification times of the new files on CERES are about 1 h 51 min later than the job ends `qacct` gives (task 17794: job ended 19:47:29, `final.parquet` dated 21:38:19; task 18204: 22:51:06 against 00:41:57 on 4 December, which was still in the future when read at 23:09 UTC). The file server's clock seems ahead of the cluster's; the checkpoint times in the table above are file times too.
+
+## Submissions
+
+Seven reruns, each from ~/layered-modular-gp on CERES, command `qsub -t <task> -tc 1 -v CONFIG=configs/wp2/screening.yaml,COUNT=1,OUT=results/screening scripts/ceres/runs.sge`.
+
+| task | job id | command | submitted (UTC) | commit on CERES (30ef77c, untracked file `Should` present) | by |
+|---|---|---|---|---|---|
+| 16622 | 2871710 | `qsub -t 16622 -tc 1 -v CONFIG=configs/wp2/screening.yaml,COUNT=1,OUT=results/screening scripts/ceres/runs.sge` | 2026-12-03 19:46:13 | 30ef77c | Claude, Sonnet helper |
+| 17794 | 2871711 | `qsub -t 17794 -tc 1 -v CONFIG=configs/wp2/screening.yaml,COUNT=1,OUT=results/screening scripts/ceres/runs.sge` | 2026-12-03 19:46:13 | 30ef77c | Claude, Sonnet helper |
+| 18204 | 2871712 | `qsub -t 18204 -tc 1 -v CONFIG=configs/wp2/screening.yaml,COUNT=1,OUT=results/screening scripts/ceres/runs.sge` | 2026-12-03 19:46:14 | 30ef77c | Claude, Sonnet helper |
+| 18248 | 2871713 | `qsub -t 18248 -tc 1 -v CONFIG=configs/wp2/screening.yaml,COUNT=1,OUT=results/screening scripts/ceres/runs.sge` | 2026-12-03 19:46:15 | 30ef77c | Claude, Sonnet helper |
+| 18276 | 2871714 | `qsub -t 18276 -tc 1 -v CONFIG=configs/wp2/screening.yaml,COUNT=1,OUT=results/screening scripts/ceres/runs.sge` | 2026-12-03 19:46:16 | 30ef77c | Claude, Sonnet helper |
+| 18280 | 2871715 | `qsub -t 18280 -tc 1 -v CONFIG=configs/wp2/screening.yaml,COUNT=1,OUT=results/screening scripts/ceres/runs.sge` | 2026-12-03 19:46:16 | 30ef77c | Claude, Sonnet helper |
+| 18356 | 2871716 | `qsub -t 18356 -tc 1 -v CONFIG=configs/wp2/screening.yaml,COUNT=1,OUT=results/screening scripts/ceres/runs.sge` | 2026-12-03 19:46:17 | 30ef77c | Claude, Sonnet helper |
