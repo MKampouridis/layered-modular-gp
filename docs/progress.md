@@ -12,6 +12,8 @@ Decided by Claude (Fable 5.2) under Michael's delegation, after a review of the 
 - Predictions: G2 passes (about two chances in three); A4 has the lowest error on most tasks whose target is a sum; A5's gain over A1 is unrelated to how much sharing a target contains.
 - Summary tables and report text are committed under reports/<campaign>/ from now on. Run records and data are not.
 
+Correction, 3 December: the seven A6 runs were not running. The CERES queue was empty and their locks were last touched on 14 November 04:07. Michael is resubmitting them. G2 does not use them. No run is dropped: analyses that include A6 or A6-inputs wait for them.
+
 ## 11 November 2026 — SRBench G1 check done (G1 re-run closed); tuning complete; screening ready
 
 **SRBench sanity check, A1 (CERES, commit `af8ec83`, job 2869804).** 50 runs, clean logs: 10 per dataset, pop 1000 × 500 generations = 500k evaluations (SRBench's cap). Values are median test R², against the medians of the published SRBench black-box results. Results are in `results/g1_srbench/`.
