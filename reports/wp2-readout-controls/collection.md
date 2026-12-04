@@ -30,3 +30,12 @@ Before the first submission: `git pull --ff-only` on CERES (9a5e136..a66e357, a 
 | job id | command (exact) | submitted (UTC) | commit on CERES | by |
 |---|---|---|---|---|
 | 2871806 | `qsub -t 1-97:96 -tc 2 -v CONFIG=configs/wp2/readout_controls.yaml,COUNT=10,OUT=results/readout_controls scripts/ceres/runs.sge` (test elements 1 and 97) | 2026-12-04 15:53:13 | a66e357 | Claude (Opus) |
+
+Test elements (2871806): element 1 (`trees_ro`) on compute-1-29, 626 s; element 97 (`a5_ro`) on compute-0-37, 3,076 s; both `failed` 0 and `exit_status` 0, peak memory 134 and 137 MB; 20 `final.parquet` under `results/readout_controls` (10 per arm, the run ids printed above), no `RUNNING` lock; largest units used 999,997,952 of the 1e9 budget; no `Traceback`, `Error` or `Killed` in the logs. Their results were not read.
+
+Before 2871813 and 2871814: `qstat -u mkampo` showed 9 regime-fusion-gp elements running; 20 runs under `results/readout_controls` (the test elements').
+
+| job id | command (exact) | submitted (UTC) | commit on CERES | by |
+|---|---|---|---|---|
+| 2871813 | `qsub -t 2-96 -tc 60 -v CONFIG=configs/wp2/readout_controls.yaml,COUNT=10,OUT=results/readout_controls scripts/ceres/runs.sge` (`trees_ro`) | 2026-12-04 16:53:44 | a66e357 | Claude (Opus) |
+| 2871814 | `qsub -t 98-192 -tc 60 -v CONFIG=configs/wp2/readout_controls.yaml,COUNT=10,OUT=results/readout_controls scripts/ceres/runs.sge` (`a5_ro`) | 2026-12-04 16:53:44 | a66e357 | Claude (Opus) |
