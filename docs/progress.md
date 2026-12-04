@@ -1,5 +1,15 @@
 # Progress
 
+## 4 December 2026 (later still) — readout controls built and reviewed
+
+Built by Claude (Opus) from `docs/readout-controls-plan.md`: `FeatureReadoutGraph` in `lmgp/core/graph.py`, the arms `trees_ro` and `a5_ro` (`lmgp/arms/readout_controls.py`), `lmgp/run/readout_tuning.py`, `configs/wp2/readout_tuning.yaml`, `scripts/make_readout_controls.py` and 56 new tests; `runner.py` only learns the two arm names. All 302 tests pass (the 246 existing ones unedited); the screening configs and `counter.py` are unchanged; dry counts give 600 tuning runs and 1,920 main runs, each once; the rule's test on the screening table reproduces A5 against A1, 19 of 52.
+
+An independent review (Opus, which had not read the plan) found nothing serious: the charge equals A4's for the same structure, the readout is fitted on training data only, and the arms differ only as intended. Points for the reading of the result, not bugs:
+- The equal caps in expanded nodes bind much harder on `a5_ro`: a level-4 module read by many trees counts in full inside each, and the readout adds about 4 to the depth at k = 20. In a short check `a5_ro`'s mean expanded size was 364 (maximum 499) against 130–160 for `trees_ro`, and fewer of its offspring were distinct. A loss by `a5_ro` may partly reflect the cap. Tuning k from {4, 8, 12, 20} partly offsets this.
+- On the Boolean tasks the rule uses the screening's A5 and A1 runs, so their contribution is fixed at 2 (11-mux, parity-6), as the plan says.
+
+Not new, noted by the builder: the same screening run gives slightly different results on CERES and on this server (A1, seed 0, 1e8: 25 generations there, 26 here), on clean main as well. Every run of a comparison runs on CERES, so comparisons are unaffected, but results reproduce exactly only on the same machine.
+
 ## 4 December 2026 (later) — readout-controls plan approved
 
 Michael approved `docs/readout-controls-plan.md` (written by Claude (Fable)) as written, with the first option on every point: arms `trees_ro` and `a5_ro` under A4's ridge readout; independent trees capped only by the shared caps; both arms tuned (600 runs on the three synthetic tuning tasks); k tuned per arm from {4, 8, 12, 20}; the Boolean tasks count from the existing A1 and A5 runs, so 24 of the 48 regression tasks decide (the same threshold as 26 of 52); seeds 0–9, budgets 1e9 and 1e10; about 480 CPU-hours (up to 700); the compute counter unchanged. The rule of the entry below is unchanged. Built by Opus, reviewed, then submitted.

@@ -33,6 +33,7 @@ from ..arms.a3_cgp import CGPConfig, make_a3
 from ..arms.a4_mmtgp import A4Config, make_a4
 from ..arms.hier import VARIANTS as HIER_VARIANTS
 from ..arms.hier import HierArmConfig, make_hier
+from ..arms.readout_controls import ARMS as READOUT_ARMS
 from ..arms.tree import TreeArmConfig
 from ..bench.boolean import even_parity, multiplexer
 from ..bench.srbench import srbench_task
@@ -82,6 +83,11 @@ def build_arm(name: str, task: Task, params: dict):
         return make_a4(task.pset, _make_cfg(A4Config, params))
     if name in HIER_VARIANTS:
         return make_hier(name, task.pset, _make_cfg(HierArmConfig, params))
+    if name in READOUT_ARMS:  # trees_ro, a5_ro: regression only (A4's readout)
+        if task.pset.dtype is bool:
+            raise ValueError(f"{name} runs on regression tasks only: A4's readout does not exist on Boolean tasks")
+        cls, make = READOUT_ARMS[name]
+        return make(task.pset, _make_cfg(cls, params))
     raise ValueError(f"unknown arm {name}")
 
 
