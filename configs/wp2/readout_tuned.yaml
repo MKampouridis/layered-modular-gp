@@ -1,0 +1,27 @@
+# Chosen configuration per readout control (scripts/make_readout_controls.py tuned).
+a5_ro:
+  arm_params:
+    init_depth:
+    - 0
+    - 2
+    max_modules: 12
+    module_max_depth: 3
+    mutation_depth: 2
+    n_trees: 8
+    p_crossover: 0.028
+    p_delete: 0.068
+    p_encapsulate: 0.227
+    p_mutation: 0.4
+    p_rewire: 0.277
+  mean_rank: 1.6666666666666667
+  tuning_config: 6
+trees_ro:
+  arm_params:
+    init_depth:
+    - 1
+    - 4
+    mutation_depth: 5
+    n_trees: 12
+    p_crossover: 0.743
+  mean_rank: 4.333333333333333
+  tuning_config: 5
