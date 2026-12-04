@@ -22,3 +22,11 @@ Before both: `qstat -u mkampo` showed no jobs; 10 `final.parquet` under `results
 Tuning arrays: 2871760 and 2871761 ended at 13:36:45 and 15:49:40 UTC (last element, `qacct`); `qacct`: 59 elements each, all `failed` 0 and `exit_status` 0; 118 logs, none with `Traceback`, `Error` or `Killed`. On CERES 600 `final.parquet` under `results/readout_tuning`, no `RUNNING` lock; `run_local.py configs/wp2/readout_tuning.yaml --collect --out results/readout_tuning` on the login node (10 s): "collected 600 runs". The rsync brought 600 `final.parquet` files to this server.
 
 `make_readout_controls.py tuned` (this server): chosen `a5_ro` configuration 6 (mean rank 1.67), `trees_ro` configuration 5 (mean rank 4.33); written to `configs/wp2/readout_tuned.yaml`, ranks in `tuning_ranks.csv`. `make_readout_controls.py write`: "1920 runs -> configs/wp2/readout_controls.yaml".
+
+## Main runs
+
+Before the first submission: `git pull --ff-only` on CERES (9a5e136..a66e357, a fast-forward; before it `git status` showed only the untracked file `Should`); `results/readout_controls` did not exist; `batch_tasks.py status`: "1920 tasks, 0 done, 1920 to do; 192 array elements at COUNT=10"; `qstat -u mkampo` showed 54 regime-fusion-gp elements running (2871792, 2871793). Run ids of the test elements, printed first: element 1 is runs 0–9, `trees_ro__comp_L1_R1_n0_i0__b1e09__s000` to `s009`; element 97 is runs 960–969, `a5_ro__comp_L1_R1_n0_i0__b1e09__s000` to `s009`.
+
+| job id | command (exact) | submitted (UTC) | commit on CERES | by |
+|---|---|---|---|---|
+| 2871806 | `qsub -t 1-97:96 -tc 2 -v CONFIG=configs/wp2/readout_controls.yaml,COUNT=10,OUT=results/readout_controls scripts/ceres/runs.sge` (test elements 1 and 97) | 2026-12-04 15:53:13 | a66e357 | Claude (Opus) |
