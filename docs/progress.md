@@ -1,5 +1,9 @@
 # Progress
 
+## 4 December 2026 (later) — readout-controls plan approved
+
+Michael approved `docs/readout-controls-plan.md` (written by Claude (Fable)) as written, with the first option on every point: arms `trees_ro` and `a5_ro` under A4's ridge readout; independent trees capped only by the shared caps; both arms tuned (600 runs on the three synthetic tuning tasks); k tuned per arm from {4, 8, 12, 20}; the Boolean tasks count from the existing A1 and A5 runs, so 24 of the 48 regression tasks decide (the same threshold as 26 of 52); seeds 0–9, budgets 1e9 and 1e10; about 480 CPU-hours (up to 700); the compute counter unchanged. The rule of the entry below is unchanged. Built by Opus, reviewed, then submitted.
+
 ## 4 December 2026 — after G2: one deciding experiment, then stop or G2b
 
 Decided by Michael on the advice of Claude (Fable), after a review of the three projects (~/code/GP_REVIEW_2026-12-04.md). The screening is complete (18,720 of 18,720 runs; G2 FAIL, 10 of 52).
