@@ -8,7 +8,11 @@ layered-modular-gp tests whether hierarchical, modular genetic programming turns
 
 Michael Kampouridis (University of Essex) leads the project and supervises. You are the research engineer who builds and runs it.
 
-## Current milestone: G1 (work packages WP0 and WP1)
+## Status (4 December 2026)
+
+G1 is done (gate waived, 3 November) and the WP2 screening is complete (18,720 runs; G2 failed, 10 of 52). Next is the deciding experiment in `docs/progress.md` (4 December): the two readout controls, then stop and write up, or G2b. Stage 3 (finance) is dropped. Fable leads on the science and Claude submits CERES jobs, within the rules at the top of ~/code/GP_STATUS.md. The G1 milestone text below is kept as history.
+
+## G1 milestone (historical; work packages WP0 and WP1)
 
 Build and validate the foundations, then stop and report. Do not start later work packages until Michael signs off G1.
 
