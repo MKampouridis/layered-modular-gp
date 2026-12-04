@@ -1,5 +1,16 @@
 # Progress
 
+## 4 December 2026 — after G2: one deciding experiment, then stop or G2b
+
+Decided by Michael on the advice of Claude (Fable), after a review of the three projects (~/code/GP_REVIEW_2026-12-04.md). The screening is complete (18,720 of 18,720 runs; G2 FAIL, 10 of 52).
+
+- What the screening shows beyond the gate: tree GP (A1) has not plateaued (its error still falls about 1.7–2 times per tenfold compute up to 1e11); A5's median error relative to A1 is about 0.85 at 1e9, 1e10 and 1e11, with no scaling advantage; on parity-8 A2 (ADFs) solves 9–10 of 10 runs from 1e9 and A5 none at any budget. The one large effect is A4 (44 of 52), probably its least-squares readout on targets that are sums. The prediction "G2 passes" was wrong.
+- Deciding experiment: the two readout controls (independent trees with A4's readout; A5 with A4's readout) on the existing screening tasks at 1e9 and 1e10 only (about 2,080 runs, about 350 CPU-hours, a few days' build). Rule, fixed now: G2b runs only if A5 with the readout beats independent trees with the readout, by G2's test at one or both budgets, on at least 26 of 52 tasks. Otherwise the hierarchy line stops and the screening is written up (nine representations at matched compute: no plateau, and the readout rather than hierarchy explains the gain).
+- G2b does not run by default: its targets are built so that the tree form exceeds the cap, so a win over tree GP is close to true by construction; it would count only against CGP and size-lifted tree GP.
+- Stage 3 (finance) is dropped whichever way the controls fall.
+- The readout controls need a written plan (Fable) and Michael's yes before any build.
+- Prediction (Fable): the line stops, about four chances in five.
+
 ## 3 December 2026 — decisions taken before the screening was read
 
 Decided by Claude (Fable 5.2) under Michael's delegation, after a review of the three projects. Recorded before any result of the WP2 screening was read.
