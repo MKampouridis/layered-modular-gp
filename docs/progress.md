@@ -1,5 +1,24 @@
 # Progress
 
+## 5 December 2026 — readout controls: FAIL (22 of 52); the hierarchy line stops
+
+Approved by Michael on 5 December 2026, as Claude (Fable) worded it.
+
+The readout-controls campaign is complete (600 tuning runs and 1,920 main runs, all present; `reports/wp2-readout-controls/`). The rule of 4 December was applied as written (`rule.txt`): A5 with the readout beats independent trees with the readout on 22 of 52 tasks (20 of 48 regression, 2 of 4 Boolean); 26 were needed. FAIL. The reverse holds on 13 of 52. Neither of the plan's triggers applies: the regression count is not 24 or 25, and `trees_ro` improves on A1 (41 of 48 regression tasks).
+
+What follows from the 4 December decision:
+- The hierarchy line stops. G2b is not planned. Stage 3 stays dropped.
+- The screening is written up, with these controls as its evidence on the readout.
+
+Descriptive, not part of the rule (`summary.md`, Claude (Fable)):
+- The readout helps both parents: `trees_ro` beats A1 on 41 of 48 regression tasks (median error 0.44 of A1's at 1e9, 0.32 at 1e10); `a5_ro` beats A5 on 36 of 48.
+- With the readout on both sides the budgets differ: at 1e9 `trees_ro` beats `a5_ro` on 11 tasks and loses on 6; at 1e10 `a5_ro` wins 17 and loses 1 (median error 0.76 of `trees_ro`'s). `a5_ro` wins most where the target has least reuse (R = 1: 8 to 0; R = 4: 3 to 6).
+- The readout does not account for all of A4's lead. A4 beats `trees_ro` on 34 of 48 tasks, with about half its error, and on every level above L = 1. The write-up should say that the readout explains a large part of the gain, and that A4 keeps an advantage the controls do not isolate (k, tree depth and tuning also differ).
+- Predictions (plan, section 6): "the line stops" was right; "`a5_ro` wins 8 to 18" was too low (22); "`trees_ro` lands within a factor of 2 of A4 on most tasks" was not met (24 and 22 of 48).
+- The main runs took 307 CPU-hours (estimate 304).
+
+Next: the screening write-up. No new experiment without a written plan and Michael's yes.
+
 ## 4 December 2026 (later still) — readout controls built and reviewed
 
 Built by Claude (Opus) from `docs/readout-controls-plan.md`: `FeatureReadoutGraph` in `lmgp/core/graph.py`, the arms `trees_ro` and `a5_ro` (`lmgp/arms/readout_controls.py`), `lmgp/run/readout_tuning.py`, `configs/wp2/readout_tuning.yaml`, `scripts/make_readout_controls.py` and 56 new tests; `runner.py` only learns the two arm names. All 302 tests pass (the 246 existing ones unedited); the screening configs and `counter.py` are unchanged; dry counts give 600 tuning runs and 1,920 main runs, each once; the rule's test on the screening table reproduces A5 against A1, 19 of 52.
