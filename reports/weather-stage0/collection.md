@@ -70,3 +70,13 @@ Test elements chosen: 0a elements 1 (A4), 97 (`a4_noread`), 193 (`trees_ro`), ea
 |---|---|---|---|---|
 | 2871989 | `qsub -t 1-193:96 -tc 3 -v CONFIG=configs/weather/stage0_isolation.yaml,COUNT=10,OUT=results/stage0_isolation scripts/ceres/runs.sge` (0a test elements 1, 97, 193) | 2026-12-05 18:22:59 | b81f11b | Claude (Opus) |
 | 2871990 | `qsub -t 81-441:120 -tc 4 -v CONFIG=configs/weather/stage0_public.yaml,COUNT=1,OUT=results/stage0_public scripts/ceres/runs.sge` (0b timing elements 81, 201, 321, 441: 197_cpu_act) | 2026-12-05 18:22:59 | b81f11b | Claude (Opus) |
+
+0a test elements (2871989): element 1 (A4) compute-0-37 (AVX2-only class), 1,471 s; 97 (`a4_noread`) compute-0-35, 762 s; 193 (`trees_ro`) compute-0-35, 641 s; all `failed` 0, `exit_status` 0, peak memory 133–136 MB; logs show `[openblas: Haswell]`, no `Traceback`, `Error` or `Killed`; 30 `final.parquet` in `results/stage0_isolation`, maximum units 999,997,952 / 999,998,208 / 999,999,232 (within 1e9). Results not read. 0b element 81 (A1, 197_cpu_act) finished: `failed` 0, `exit_status` 0, 1,227 s, units 179,998,009,344. Before the rest: 3 mkampo elements running (2871990).
+
+| job id | command (exact) | submitted (UTC) | commit on CERES | by |
+|---|---|---|---|---|
+| 2871993 | `qsub -t 2-96 -tc 60 -v CONFIG=configs/weather/stage0_isolation.yaml,COUNT=10,OUT=results/stage0_isolation scripts/ceres/runs.sge` (A4) | 2026-12-05 18:48:37 | b81f11b | Claude (Opus) |
+| 2871994 | `qsub -t 98-192 -tc 60 -v CONFIG=configs/weather/stage0_isolation.yaml,COUNT=10,OUT=results/stage0_isolation scripts/ceres/runs.sge` (`a4_noread`) | 2026-12-05 18:48:37 | b81f11b | Claude (Opus) |
+| 2871995 | `qsub -t 194-288 -tc 60 -v CONFIG=configs/weather/stage0_isolation.yaml,COUNT=10,OUT=results/stage0_isolation scripts/ceres/runs.sge` (`trees_ro`) | 2026-12-05 18:48:37 | b81f11b | Claude (Opus) |
+
+At most 180 of these run at once, plus the 3 timing elements: within 200.
