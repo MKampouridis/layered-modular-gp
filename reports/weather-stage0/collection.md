@@ -90,3 +90,5 @@ Before it: 144 mkampo elements running (0a); 4 `final.parquet` in `results/stage
 | job id | command (exact) | submitted (UTC) | commit on CERES | by |
 |---|---|---|---|---|
 | 2871996 | `qsub -t 1-480 -tc 20 -v CONFIG=configs/weather/stage0_public.yaml,COUNT=1,OUT=results/stage0_public scripts/ceres/runs.sge` (0b; elements 81, 201, 321, 441 skip their finished run) | 2026-12-05 19:34:51 | b81f11b | Claude (Opus) |
+
+Baselines (rag-server, 5 Dec, lightgbm 4.7.0): `make_weather_stage0.py baselines` wrote `reports/weather-stage0/baselines.csv`, 240 rows (ridge and LightGBM, 12 sets × 10 seeds). Not read.
