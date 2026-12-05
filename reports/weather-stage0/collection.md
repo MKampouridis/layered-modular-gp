@@ -53,3 +53,9 @@ Before it: `qstat -u mkampo` empty; no `results/stage0_tuning`; `batch_tasks.py 
 | job id | command (exact) | submitted (UTC) | commit on CERES | by |
 |---|---|---|---|---|
 | 2871969 | `qsub -t 1 -tc 1 -v CONFIG=configs/weather/stage0_tuning.yaml,COUNT=5,OUT=results/stage0_tuning scripts/ceres/runs.sge` (tuning test element) | 2026-12-05 16:36:03 | ee0e2d1 | Claude (Opus) |
+
+Tuning test element (2871969): compute-0-35, `failed` 0, `exit_status` 0, 1,912 s, 160 MB; log first line `[numpy off: X86_V3 X86_V4] [openblas: Haswell]`, no `Traceback`, `Error` or `Killed`; 5 `final.parquet` in `results/stage0_tuning` (`a4_noread`, tuning instance 100, seeds 100–104), units 9,999,969,536–9,999,994,624 (within 1e10), 380–384 s a run. Before the rest: no mkampo jobs in `qstat`.
+
+| job id | command (exact) | submitted (UTC) | commit on CERES | by |
+|---|---|---|---|---|
+| 2871974 | `qsub -t 2-60 -tc 60 -v CONFIG=configs/weather/stage0_tuning.yaml,COUNT=5,OUT=results/stage0_tuning scripts/ceres/runs.sge` | 2026-12-05 17:11:34 | ee0e2d1 | Claude (Opus) |
