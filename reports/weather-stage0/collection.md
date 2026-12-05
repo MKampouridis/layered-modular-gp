@@ -20,3 +20,10 @@ All from ~/layered-modular-gp on CERES.
 | 2871964 | `qsub -t 11 -tc 1 -v CONFIG=configs/wp2/screening.yaml,COUNT=1,OUT=results/stage0_repro scripts/ceres/runs.sge` (reproduction, A1) | 2026-12-05 16:26:08 | 9775d76 | Claude (Opus) |
 | 2871965 | `qsub -t 10931 -tc 1 -v CONFIG=configs/wp2/screening.yaml,COUNT=1,OUT=results/stage0_repro scripts/ceres/runs.sge` (reproduction, A4) | 2026-12-05 16:26:08 | 9775d76 | Claude (Opus) |
 | 2871966 | `qsub -t 11 -tc 1 -v CONFIG=configs/wp2/readout_controls.yaml,COUNT=1,OUT=results/stage0_repro scripts/ceres/runs.sge` (reproduction, `trees_ro`) | 2026-12-05 16:26:08 | 9775d76 | Claude (Opus) |
+
+Reproduction runs (2871964–2871966): all three `failed` 0 and `exit_status` 0, 35–65 s, peak memory 111–137 MB; no `Traceback`, `Error` or `Killed` in the logs. Compared on rag-server with the originals (`results/screening`, `results/readout_controls`), excluding `wall` and the commit fields:
+- A1 (compute-3-13): `final.parquet` and `generations.parquet` identical (60 generations).
+- A4 (compute-0-26): identical (82 generations).
+- `trees_ro` (compute-0-34; the original ran on compute-0-37 in job 2871813): **different.** Generation 0's `best_train` and `champion_val` differ in the last digit (0.00119510392841688 against 0.0011951039284168793); the run then drifts: evals 36,370 against 36,384, units 999,984,640 against 999,986,176, test MSE 1.3025615508159433e-05 against 1.3025615508150693e-05 (equal to 12 digits). The log's first line shows numpy's dispatch disabled for X86_V3 on compute-0-37 but X86_V3 and X86_V4 on compute-0-34 (`scripts/ceres/env.sh`).
+
+STOPPED by the rule in `docs/progress.md` ("identical, or nothing else is submitted"); returned to Fable. Nothing else submitted.
