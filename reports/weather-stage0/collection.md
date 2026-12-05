@@ -12,3 +12,11 @@ One existing CERES run each of A1, A4 and `trees_ro` (seed index 0) rerun at the
 ## Submissions
 
 All from ~/layered-modular-gp on CERES.
+
+`git pull --ff-only` on CERES: a66e357..9775d76, a fast-forward; before it `git status` showed only the untracked file `Should`. `make_weather_stage0.py fetch` on the login node: the twelve PMLB sets in `data/pmlb` (5 were there). Before the submissions: `qstat -u mkampo` empty; no `results/stage0_repro`.
+
+| job id | command (exact) | submitted (UTC) | commit on CERES | by |
+|---|---|---|---|---|
+| 2871964 | `qsub -t 11 -tc 1 -v CONFIG=configs/wp2/screening.yaml,COUNT=1,OUT=results/stage0_repro scripts/ceres/runs.sge` (reproduction, A1) | 2026-12-05 16:26:08 | 9775d76 | Claude (Opus) |
+| 2871965 | `qsub -t 10931 -tc 1 -v CONFIG=configs/wp2/screening.yaml,COUNT=1,OUT=results/stage0_repro scripts/ceres/runs.sge` (reproduction, A4) | 2026-12-05 16:26:08 | 9775d76 | Claude (Opus) |
+| 2871966 | `qsub -t 11 -tc 1 -v CONFIG=configs/wp2/readout_controls.yaml,COUNT=1,OUT=results/stage0_repro scripts/ceres/runs.sge` (reproduction, `trees_ro`) | 2026-12-05 16:26:08 | 9775d76 | Claude (Opus) |
