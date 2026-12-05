@@ -1,0 +1,9 @@
+# Chosen configuration of a4_noread (scripts/make_weather_stage0.py tuned).
+a4_noread:
+  arm_params:
+    n_trees: 20
+    p_crossover: 0.435
+    p_macro: 0.275
+    p_mutation: 0.29
+  mean_rank: 3.0
+  tuning_config: 4

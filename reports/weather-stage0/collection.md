@@ -59,3 +59,7 @@ Tuning test element (2871969): compute-0-35, `failed` 0, `exit_status` 0, 1,912 
 | job id | command (exact) | submitted (UTC) | commit on CERES | by |
 |---|---|---|---|---|
 | 2871974 | `qsub -t 2-60 -tc 60 -v CONFIG=configs/weather/stage0_tuning.yaml,COUNT=5,OUT=results/stage0_tuning scripts/ceres/runs.sge` | 2026-12-05 17:11:34 | ee0e2d1 | Claude (Opus) |
+
+Tuning array (2871974): finished by 18:21 UTC 5 Dec; 59 elements, all `failed` 0 and `exit_status` 0, 1,377–3,846 s; 59 logs, all with `[openblas: Haswell]`, none with `Traceback`, `Error` or `Killed`; 300 `final.parquet`. Rsynced to rag-server. `make_weather_stage0.py tuned`: 300 of 300 runs; chosen configuration 4 (n_trees 20, p_crossover 0.435, p_macro 0.275, p_mutation 0.29), mean rank 3.0, tied with configuration 5; the tie goes to the lower number, as in the screening tuning (`lmgp/run/tuning.py`, sorted by mean rank then configuration). Tuned k is 20, so no k = 20 batch. `write`: `stage0_isolation.yaml` 2,880 runs (288 elements of 10), `stage0_public.yaml` 480 runs (480 elements of 1).
+
+Test elements chosen: 0a elements 1 (A4), 97 (`a4_noread`), 193 (`trees_ro`), each 10 runs of comp_L1_R1_n0, instance 1, 1e9, seeds 10–19; 0b timing elements 81 (A1), 201 (`trees_ro`), 321 (`a4_noread`), 441 (A4), each one run on 197_cpu_act, seed 10, budget 2e11.
