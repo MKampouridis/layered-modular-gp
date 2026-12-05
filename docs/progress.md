@@ -1,6 +1,17 @@
 # Progress
 
-## 5 December 2026 (latest) — weather Stage 0 built (not yet reviewed or run)
+## 5 December 2026 (latest) — Stage 0: open questions decided (Fable, on Michael's delegation: "let Fable decide on everything")
+
+- **Start now.** Stage 0 is submitted as approved. Zhang et al.'s paper is read in parallel (PhD thesis or author copy if the journal text cannot be opened). Nothing in it changes a Stage 0 run: R0a is needed on our tasks and counter to choose the carried arm. It decides only whether the write-up calls 0a new or a controlled replication, and must be read before the Stage 0 write-up and the Stage 1 plan.
+- **LightGBM** is installed in the project environment (lightgbm 4.7.0, with narwhals 2.30.0, on rag-server, 5 December). Baselines (ridge, LightGBM) run on rag-server. With it installed, all 345 tests pass (none skipped).
+- **Population on the PMLB sets: 1,000 for every GP arm.** The plan was silent. The budget is per training case, so 1,000 keeps the number of generations near that of the 1e10 synthetic runs on which the arms were tuned; the budget rule would give 792–2,387. A choice, not a deviation.
+- **Reproduction check first.** The first CERES element reruns one existing run each of A4, A1 and `trees_ro` (s000) into a scratch folder. Champion, validation and test error and units must be identical, or nothing else is submitted.
+- **0b cost ceiling.** The twelve sets sum to 82.7 × 1e10 units per arm and seed (six sets at 8.5–18 ×), so 0b may cost about 650–800 CPU-hours, not the plan's 200–350. One run per arm on 197_cpu_act is timed first. 0b is submitted only if projected Stage 0 stays within the approved 1,300 CPU-hours; otherwise 0a continues and 0b returns to Fable. No set is dropped and no budget cut without that.
+- **Disclosed.** Synthetic instance 1, until now reserved, is used by 0a; instance 2 remains unopened. `a4_noread` is tuned on the three synthetic tuning tasks (as `trees_ro` and `a5_ro` were); A4 keeps its screening tuning on four, the fourth being Even-5, where the readout does not exist.
+- **Screening write-up** waits for R0a and is drafted after Stage 0 is read.
+- The build (9d76595) was reviewed independently by Claude (Opus) before this: nothing blocking.
+
+## 5 December 2026 — weather Stage 0 built
 
 Built by Claude (Opus) from `docs/weather-a4-plan.md`, Stage 0 only:
 - `a4_noread` (`lmgp/arms/a4_noread.py`): A4's class with a window of 0 and every tree reading the inputs. Macro crossover keeps A4's block of k // 2 trees (a window of 0 would divide by zero there); with that, A4 and `a4_noread` differ only in the reads (tested: identical draws with macro crossover off, identical macro children with A4's blocks).
