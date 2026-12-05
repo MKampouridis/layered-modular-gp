@@ -1,5 +1,9 @@
 # Progress
 
+## 5 December 2026 (later) — weather-derivatives plan approved (Stage 0)
+
+`docs/weather-a4-plan.md` (written by Claude (Fable)) is approved by Michael as written, with the proposal on each of its eleven points. Stage 0 only: `a4_noread` against A4 and `trees_ro` on a fresh synthetic instance (rule R0a), then the carried arm on twelve PMLB sets with ridge and LightGBM (rule R0b, which decides whether Stage 1 is proposed for a second yes). Built by Claude (Opus), reviewed, then CERES with test elements first. Stage 1 (temperature) waits for R0b, Michael's second yes and the 2026 paper's NOAA data. Before the build, check whether MMTGP's own paper already has the no-reads ablation (plan, section 5).
+
 ## 5 December 2026 — readout controls: FAIL (22 of 52); the hierarchy line stops
 
 Approved by Michael on 5 December 2026, as Claude (Fable) worded it.
