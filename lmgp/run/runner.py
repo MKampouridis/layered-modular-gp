@@ -31,6 +31,7 @@ from ..arms.a2_adf import make_a2
 from ..arms.a3_cgp import VARIANTS as CGP_VARIANTS
 from ..arms.a3_cgp import CGPConfig, make_a3
 from ..arms.a4_mmtgp import A4Config, make_a4
+from ..arms.a4_noread import A4NoReadConfig, make_a4_noread
 from ..arms.hier import VARIANTS as HIER_VARIANTS
 from ..arms.hier import HierArmConfig, make_hier
 from ..arms.readout_controls import ARMS as READOUT_ARMS
@@ -81,6 +82,8 @@ def build_arm(name: str, task: Task, params: dict):
         return make_a3(name, task.pset, **{k: getattr(c, k) for k in (params or {})})
     if name == "a4":
         return make_a4(task.pset, _make_cfg(A4Config, params))
+    if name == "a4_noread":  # A4 without reads between trees (docs/weather-a4-plan.md)
+        return make_a4_noread(task.pset, _make_cfg(A4NoReadConfig, params))
     if name in HIER_VARIANTS:
         return make_hier(name, task.pset, _make_cfg(HierArmConfig, params))
     if name in READOUT_ARMS:  # trees_ro, a5_ro: regression only (A4's readout)

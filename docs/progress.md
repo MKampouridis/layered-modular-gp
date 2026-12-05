@@ -1,5 +1,16 @@
 # Progress
 
+## 5 December 2026 (latest) — weather Stage 0 built (not yet reviewed or run)
+
+Built by Claude (Opus) from `docs/weather-a4-plan.md`, Stage 0 only:
+- `a4_noread` (`lmgp/arms/a4_noread.py`): A4's class with a window of 0 and every tree reading the inputs. Macro crossover keeps A4's block of k // 2 trees (a window of 0 would divide by zero there); with that, A4 and `a4_noread` differ only in the reads (tested: identical draws with macro crossover off, identical macro children with A4's blocks).
+- Tuning (`lmgp/run/a4_noread_tuning.py`, `configs/weather/stage0_tuning.yaml`, 300 runs): A4's own 20 tuning configurations without `window` and `input_trees`, on the three synthetic tuning tasks, seeds 100–104, 1e10.
+- `scripts/make_weather_stage0.py`: modes `tuning`, `tuned`, `fetch`, `write` (0a 2,880 runs on instance 1 with seeds 10–19; the 960-run k = 20 batch only if the tuned k is not 20; 0b 480 runs), `baselines` (ridge and LightGBM, chosen on validation) and `test` (R0a and R0b as written; INCOMPLETE on any missing run or ridge fit).
+- Choices the plan left open, for review: 0b uses seed indices 10–19 (G1 used 0–9 on the five cached sets); 0b budget = 1e10 / 256 units per training case, population 1000 (that of 1e10 on the synthetic tasks) rather than the budget rule's larger populations; LightGBM is chosen on validation from 5 × 3 × 2 settings and needs `lightgbm` installed (not yet in the venv).
+- The seven new PMLB sets were fetched into `data/pmlb` on rag-server (git-ignored). CERES needs `make_weather_stage0.py fetch` once on the login node.
+- 345 tests pass (302 existing, unedited; 43 new). Existing arms, configs and `counter.py` are unchanged.
+- Step 0 (MMTGP's own paper): the full text could not be opened (closed access; the authors' PDF host did not answer). Search-engine extracts of the text say the modular representation outperforms plain multi-tree GP (MTGP), with the gain credited to the modular representation. So the paper probably has a reads/no-reads comparison; whether it matches depth, k and tuning as 0a does is unknown. To be checked in the full text before any write-up claims 0a as new.
+
 ## 5 December 2026 (later) — weather-derivatives plan approved (Stage 0)
 
 `docs/weather-a4-plan.md` (written by Claude (Fable)) is approved by Michael as written, with the proposal on each of its eleven points. Stage 0 only: `a4_noread` against A4 and `trees_ro` on a fresh synthetic instance (rule R0a), then the carried arm on twelve PMLB sets with ridge and LightGBM (rule R0b, which decides whether Stage 1 is proposed for a second yes). Built by Claude (Opus), reviewed, then CERES with test elements first. Stage 1 (temperature) waits for R0b, Michael's second yes and the 2026 paper's NOAA data. Before the build, check whether MMTGP's own paper already has the no-reads ablation (plan, section 5).

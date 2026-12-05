@@ -7,6 +7,8 @@ dependencies = ["numpy>=1.26", "scipy", "pandas", "pyarrow", "pyyaml", "pmlb"]
 
 [project.optional-dependencies]
 dev = ["pytest", "hypothesis"]
+# Stage 0b baselines (scripts/make_weather_stage0.py baselines): LightGBM's own API, no scikit-learn
+baselines = ["lightgbm"]
 
 [build-system]
 requires = ["setuptools>=68"]
