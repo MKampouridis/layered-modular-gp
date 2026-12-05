@@ -1,6 +1,13 @@
 # Progress
 
-## 5 December 2026 (latest) — Stage 0: open questions decided (Fable, on Michael's delegation: "let Fable decide on everything")
+## 5 December 2026 (latest) — Stage 0 reproduction check tripped; cause and decision (Fable)
+
+- **Result.** A1 and A4 reproduced exactly at 9775d76. `trees_ro` (s000, 1e9) did not: it differed in the last digit from generation 0 and then drifted (evals 36,370 against 36,384; test MSE equal to 12 digits). Nothing else was submitted.
+- **Cause (to be confirmed by one job).** CERES has two CPU classes: compute-0-36 to 0-41 (AVX2 only) and the rest (AVX-512). `env.sh` switches off numpy's CPU-specific code but not OpenBLAS's, which picks its kernels by CPU. The `trees_ro` original ran on compute-0-37 and the rerun on compute-0-34, across classes. A1 and A4 were rerun within one class, so their identity shows the code is unchanged but does not test this. Every arm uses BLAS (linear scaling's dot products, the readout's solve). The claim in `docs/CERES.md` that a run gives the same result on every node was wrong.
+- **Decision.** One diagnostic: the same `trees_ro` run on an AVX-512 node with `OPENBLAS_CORETYPE=Haswell`, passed by `qsub -v` to the committed script. If it equals the original, `env.sh` sets that variable for all jobs (no change to `lmgp`), the run is repeated once through the committed `env.sh`, and Stage 0 proceeds as planned. If not, Stage 0 stays stopped and returns to Fable.
+- **Existing results stand, with this disclosure.** The screening and the readout controls (FAIL, 22 of 52) ran on both CPU classes (about a fifth of all job logs are from the AVX2-only nodes). Their runs are reproducible only on the same CPU class. The difference is last-digit rounding that does not depend on the arm and acts like a change of seed; no verdict is revisited and nothing is rerun. From the fix onward, runs made on the AVX-512 nodes before it (including the A1 and A4 originals) reproduce only with the variable unset.
+
+## 5 December 2026 — Stage 0: open questions decided (Fable, on Michael's delegation: "let Fable decide on everything")
 
 - **Start now.** Stage 0 is submitted as approved. Zhang et al.'s paper is read in parallel (PhD thesis or author copy if the journal text cannot be opened). Nothing in it changes a Stage 0 run: R0a is needed on our tasks and counter to choose the carried arm. It decides only whether the write-up calls 0a new or a controlled replication, and must be read before the Stage 0 write-up and the Stage 1 plan.
 - **LightGBM** is installed in the project environment (lightgbm 4.7.0, with narwhals 2.30.0, on rag-server, 5 December). Baselines (ridge, LightGBM) run on rag-server. With it installed, all 345 tests pass (none skipped).
