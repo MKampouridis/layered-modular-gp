@@ -37,3 +37,19 @@ Before it: `qstat -u mkampo` empty; no `results/stage0_repro_blas`.
 | 2871967 | `qsub -t 11 -tc 1 -q "all.q@compute-3-1*" -v CONFIG=configs/wp2/readout_controls.yaml,COUNT=1,OUT=results/stage0_repro_blas,OPENBLAS_CORETYPE=Haswell scripts/ceres/runs.sge` (`trees_ro` on an AVX-512 node with OpenBLAS's Haswell kernels) | 2026-12-05 16:32:57 | 9775d76 | Claude (Opus) |
 
 Result (2871967): compute-3-11, `failed` 0, `exit_status` 0, 50 s, 117 MB; log first line `[numpy off: X86_V3 X86_V4]`, no `Traceback`, `Error` or `Killed`. `final.parquet` and `generations.parquet` (73 rows) **identical to the original** (excluding `wall` and commit): evals 36,384, units 999,986,176, test MSE 1.3025615508150693e-05; different from the 5 December rerun. Cause confirmed: OpenBLAS's CPU-specific kernels. Fix: `export OPENBLAS_CORETYPE=Haswell` in `scripts/ceres/env.sh` (nothing under `lmgp/` changed); `runs.sge` prints the value; `docs/CERES.md` corrected.
+
+`git pull --ff-only` on CERES: 9775d76..ee0e2d1 (before it only `Should` untracked). Before the confirmation: `qstat -u mkampo` empty; no `results/stage0_repro_env`.
+
+| job id | command (exact) | submitted (UTC) | commit on CERES | by |
+|---|---|---|---|---|
+| 2871968 | `qsub -t 11 -tc 1 -q "all.q@compute-3-1*" -v CONFIG=configs/wp2/readout_controls.yaml,COUNT=1,OUT=results/stage0_repro_env scripts/ceres/runs.sge` (confirmation through the committed `env.sh`) | 2026-12-05 16:34:41 | ee0e2d1 | Claude (Opus) |
+
+Result (2871968): compute-3-13, `failed` 0, `exit_status` 0, 50 s, 119 MB; log first line `[numpy off: X86_V3 X86_V4] [openblas: Haswell]`, clean. `final.parquet` and `generations.parquet` identical to the original. Reproduction check passed; Stage 0 proceeds.
+
+## Tuning (`configs/weather/stage0_tuning.yaml`, 300 runs, 60 elements of 5)
+
+Before it: `qstat -u mkampo` empty; no `results/stage0_tuning`; `batch_tasks.py status`: 300 tasks, 0 done.
+
+| job id | command (exact) | submitted (UTC) | commit on CERES | by |
+|---|---|---|---|---|
+| 2871969 | `qsub -t 1 -tc 1 -v CONFIG=configs/weather/stage0_tuning.yaml,COUNT=5,OUT=results/stage0_tuning scripts/ceres/runs.sge` (tuning test element) | 2026-12-05 16:36:03 | ee0e2d1 | Claude (Opus) |
