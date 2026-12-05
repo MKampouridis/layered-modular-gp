@@ -80,3 +80,13 @@ Test elements chosen: 0a elements 1 (A4), 97 (`a4_noread`), 193 (`trees_ro`), ea
 | 2871995 | `qsub -t 194-288 -tc 60 -v CONFIG=configs/weather/stage0_isolation.yaml,COUNT=10,OUT=results/stage0_isolation scripts/ceres/runs.sge` (`trees_ro`) | 2026-12-05 18:48:37 | b81f11b | Claude (Opus) |
 
 At most 180 of these run at once, plus the 3 timing elements: within 200.
+
+0b timing elements (2871990), all `failed` 0, `exit_status` 0, logs `[openblas: Haswell]`, no `Traceback`, `Error` or `Killed`, peak memory 334–388 MB; one run each on 197_cpu_act (budget 1.8e11 units actually used of 2e11 in the id): A1 1,227 s, `trees_ro` 2,922 s, `a4_noread` 2,233 s, A4 3,562 s. (The logs' last lines print test R²; not read for any decision.)
+
+**Cost projection (Fable's ceiling, `docs/progress.md`).** 0b's budgets sum to 836 × 1e10 units per arm. 0b at the measured 197_cpu_act rates: 128 CPU-hours; at the synthetic rates (A4 0.246 h per 1e10, `a4_noread` 384 s, `trees_ro` and A1 466 s): 511; at A4's synthetic rate for every arm (the most pessimistic): 823. Used or committed so far: tuning 34.4 CPU-hours (2871969, 2871974), timings 2.7; 0a projected from its test elements scaled linearly to 1e10: about 420. Stage 0 projected: about 590–970 CPU-hours, at most about 1,280 under the most pessimistic assumption — within the approved 1,300. 0b submitted.
+
+Before it: 144 mkampo elements running (0a); 4 `final.parquet` in `results/stage0_public` (the timing runs, skipped by the array). `-tc 20` keeps the total at most 200 while the three 0a arrays (`-tc 60` each) run.
+
+| job id | command (exact) | submitted (UTC) | commit on CERES | by |
+|---|---|---|---|---|
+| 2871996 | `qsub -t 1-480 -tc 20 -v CONFIG=configs/weather/stage0_public.yaml,COUNT=1,OUT=results/stage0_public scripts/ceres/runs.sge` (0b; elements 81, 201, 321, 441 skip their finished run) | 2026-12-05 19:34:51 | b81f11b | Claude (Opus) |
