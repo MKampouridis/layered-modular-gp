@@ -17,7 +17,7 @@ This setup follows the two sibling projects that already run on CERES. llm-primi
   - about 250 elements may run at once across all of a user's arrays, and the other two projects already use some of that;
   - an array counts as one job, and a user may have at most 260 jobs.
 - **Python:** a conda environment from Miniforge in `~/miniforge3`, already installed. It is built on a compute node (`qrsh -q interactive.q`), not on the login node.
-- **Reproducibility across nodes:** CERES mixes CPU types, and numpy's CPU-specific code paths round differently on each. `scripts/ceres/env.sh` switches them off, so a given config and seed gives the same result on every node. llm-primitives-stgp tested this on every node type (its D-054).
+- **Reproducibility across nodes:** CERES mixes two CPU classes (compute-0-36 to 0-41 have AVX2 only; the rest have AVX-512), and both numpy's CPU-specific code paths and OpenBLAS's kernels round differently on each. `scripts/ceres/env.sh` switches numpy's off (llm-primitives-stgp, D-054) and, since 5 December 2026, forces OpenBLAS's Haswell kernels (`OPENBLAS_CORETYPE=Haswell`), so a given config and seed gives the same result on every node. Before that fix, runs were reproducible only within one CPU class: a `trees_ro` run from an AVX2-only node differed in the last digit on an AVX-512 node and drifted, and matched exactly with the variable set (weather Stage 0 reproduction check, `reports/weather-stage0/collection.md`). Runs made on AVX-512 nodes before the fix reproduce only with the variable unset.
 
 **Michael submits all jobs.** The commands below are for him.
 

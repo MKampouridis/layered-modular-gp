@@ -27,3 +27,13 @@ Reproduction runs (2871964–2871966): all three `failed` 0 and `exit_status` 0,
 - `trees_ro` (compute-0-34; the original ran on compute-0-37 in job 2871813): **different.** Generation 0's `best_train` and `champion_val` differ in the last digit (0.00119510392841688 against 0.0011951039284168793); the run then drifts: evals 36,370 against 36,384, units 999,984,640 against 999,986,176, test MSE 1.3025615508159433e-05 against 1.3025615508150693e-05 (equal to 12 digits). The log's first line shows numpy's dispatch disabled for X86_V3 on compute-0-37 but X86_V3 and X86_V4 on compute-0-34 (`scripts/ceres/env.sh`).
 
 STOPPED by the rule in `docs/progress.md` ("identical, or nothing else is submitted"); returned to Fable. Nothing else submitted.
+
+## Diagnostic (Fable's decision, `docs/progress.md` a9b47d1)
+
+Before it: `qstat -u mkampo` empty; no `results/stage0_repro_blas`.
+
+| job id | command (exact) | submitted (UTC) | commit on CERES | by |
+|---|---|---|---|---|
+| 2871967 | `qsub -t 11 -tc 1 -q "all.q@compute-3-1*" -v CONFIG=configs/wp2/readout_controls.yaml,COUNT=1,OUT=results/stage0_repro_blas,OPENBLAS_CORETYPE=Haswell scripts/ceres/runs.sge` (`trees_ro` on an AVX-512 node with OpenBLAS's Haswell kernels) | 2026-12-05 16:32:57 | 9775d76 | Claude (Opus) |
+
+Result (2871967): compute-3-11, `failed` 0, `exit_status` 0, 50 s, 117 MB; log first line `[numpy off: X86_V3 X86_V4]`, no `Traceback`, `Error` or `Killed`. `final.parquet` and `generations.parquet` (73 rows) **identical to the original** (excluding `wall` and commit): evals 36,384, units 999,986,176, test MSE 1.3025615508150693e-05; different from the 5 December rerun. Cause confirmed: OpenBLAS's CPU-specific kernels. Fix: `export OPENBLAS_CORETYPE=Haswell` in `scripts/ceres/env.sh` (nothing under `lmgp/` changed); `runs.sge` prints the value; `docs/CERES.md` corrected.
