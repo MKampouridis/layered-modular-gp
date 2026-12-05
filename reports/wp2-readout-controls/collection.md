@@ -39,3 +39,8 @@ Before 2871813 and 2871814: `qstat -u mkampo` showed 9 regime-fusion-gp elements
 |---|---|---|---|---|
 | 2871813 | `qsub -t 2-96 -tc 60 -v CONFIG=configs/wp2/readout_controls.yaml,COUNT=10,OUT=results/readout_controls scripts/ceres/runs.sge` (`trees_ro`) | 2026-12-04 16:53:44 | a66e357 | Claude (Opus) |
 | 2871814 | `qsub -t 98-192 -tc 60 -v CONFIG=configs/wp2/readout_controls.yaml,COUNT=10,OUT=results/readout_controls scripts/ceres/runs.sge` (`a5_ro`) | 2026-12-04 16:53:44 | a66e357 | Claude (Opus) |
+
+Main arrays: 2871813 ended 19:08:26 UTC 4 Dec and 2871814 at 02:38:05 UTC 5 Dec (last element, `qacct`); 95 elements each, all `failed` 0 and `exit_status` 0; 190 logs, none with `Traceback`, `Error` or `Killed`. On CERES 1,920 `final.parquet` under `results/readout_controls`, no `RUNNING` lock; `run_local.py configs/wp2/readout_controls.yaml --collect --out results/readout_controls` on the login node (34 s): "collected 1920 runs". The rsync brought 1,920 `final.parquet` files to this server.
+
+- `final_runs.csv.gz` is `readout_controls_final.parquet` (1,920 rows, 960 per arm) without `model` and `readout_w`. All rows record commit a66e357 and `git_dirty` True (the untracked file `Should` on CERES, as in the screening).
+- `rule.txt` is the output of `make_readout_controls.py test --results results/readout_controls` (this server, 5 Dec). Its last line: "a5_ro beats trees_ro at >= 1 budget on 22 of 52 planned tasks (20 of 48 regression, 2 of 4 Boolean); needs 26 -> FAIL". Reverse direction (reported only): 13 of 52.
