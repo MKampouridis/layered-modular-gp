@@ -1,0 +1,135 @@
+== R0a: A4 against a4_noread (48 synthetic tasks, instance 1) ==
+               task  budget  median_a4  median_a4_noread        p   p_holm  beats_a4_noread  p_rev_holm  a4_noread_beats
+   comp_L1_R1_n0_i1   1e+09   3.51e-15          4.61e-15 0.000657  0.00131             True       0.999            False
+   comp_L1_R1_n0_i1   1e+10   2.93e-15          2.51e-15    0.943    0.943            False       0.132            False
+comp_L1_R1_n0.01_i1   1e+09   1.36e-05          1.49e-05   0.0606   0.0606            False           1            False
+comp_L1_R1_n0.01_i1   1e+10   1.28e-05          1.61e-05 0.000504  0.00101             True           1            False
+ comp_L1_R1_n0.1_i1   1e+09    0.00162           0.00151    0.661        1            False       0.367            False
+ comp_L1_R1_n0.1_i1   1e+10    0.00206           0.00177    0.863        1            False       0.307            False
+   comp_L1_R2_n0_i1   1e+09   1.34e-14          3.34e-14 9.13e-05 0.000183             True           1            False
+   comp_L1_R2_n0_i1   1e+10   1.16e-14          2.18e-14 9.13e-05 0.000183             True           1            False
+comp_L1_R2_n0.01_i1   1e+09   3.02e-05          4.67e-05 0.000504  0.00101             True           1            False
+comp_L1_R2_n0.01_i1   1e+10   3.71e-05          4.41e-05   0.0445   0.0445             True           1            False
+ comp_L1_R2_n0.1_i1   1e+09    0.00224           0.00246    0.081    0.162            False           1            False
+ comp_L1_R2_n0.1_i1   1e+10    0.00238           0.00286    0.081    0.162            False           1            False
+   comp_L1_R3_n0_i1   1e+09   2.95e-14          5.71e-14  0.00141  0.00141             True           1            False
+   comp_L1_R3_n0_i1   1e+10   1.45e-14          5.71e-14 9.13e-05 0.000183             True           1            False
+comp_L1_R3_n0.01_i1   1e+09   2.61e-05          2.71e-05    0.367    0.734            False       0.791            False
+comp_L1_R3_n0.01_i1   1e+10      4e-05          3.37e-05    0.633    0.734            False       0.791            False
+ comp_L1_R3_n0.1_i1   1e+09    0.00304           0.00278    0.515        1            False       0.515            False
+ comp_L1_R3_n0.1_i1   1e+10    0.00424           0.00282    0.977        1            False      0.0539            False
+   comp_L1_R4_n0_i1   1e+09   2.73e-10           2.7e-13    0.999        1            False     0.00283             True
+   comp_L1_R4_n0_i1   1e+10   1.03e-13          8.18e-14     0.74        1            False       0.285            False
+comp_L1_R4_n0.01_i1   1e+09   2.98e-05          3.44e-05    0.285    0.571            False        0.74            False
+comp_L1_R4_n0.01_i1   1e+10   3.56e-05          2.64e-05    0.956    0.956            False       0.104            False
+ comp_L1_R4_n0.1_i1   1e+09    0.00401           0.00384    0.604    0.604            False        0.85            False
+ comp_L1_R4_n0.1_i1   1e+10    0.00377           0.00447   0.0606    0.121            False       0.948            False
+   comp_L2_R1_n0_i1   1e+09   4.18e-15          3.48e-06 0.000853  0.00171             True           1            False
+   comp_L2_R1_n0_i1   1e+10   3.36e-15          6.21e-15    0.396    0.396            False           1            False
+comp_L2_R1_n0.01_i1   1e+09   9.59e-06          1.05e-05    0.154    0.307            False       0.863            False
+comp_L2_R1_n0.01_i1   1e+10   1.28e-05          1.24e-05    0.828    0.828            False       0.385            False
+ comp_L2_R1_n0.1_i1   1e+09   0.000596          0.000921    0.121    0.241            False           1            False
+ comp_L2_R1_n0.1_i1   1e+10   0.000727          0.000988    0.172    0.241            False           1            False
+   comp_L2_R2_n0_i1   1e+09    0.00233             0.112 9.13e-05 0.000183             True           1            False
+   comp_L2_R2_n0_i1   1e+10   0.000188            0.0328 9.13e-05 0.000183             True           1            False
+comp_L2_R2_n0.01_i1   1e+09    0.00662             0.123 9.13e-05 0.000183             True           1            False
+comp_L2_R2_n0.01_i1   1e+10   5.65e-05             0.034 9.13e-05 0.000183             True           1            False
+ comp_L2_R2_n0.1_i1   1e+09     0.0254             0.126 9.13e-05 0.000183             True           1            False
+ comp_L2_R2_n0.1_i1   1e+10    0.00421             0.043 9.13e-05 0.000183             True           1            False
+   comp_L2_R3_n0_i1   1e+09    0.00234             0.138 9.13e-05 0.000183             True           1            False
+   comp_L2_R3_n0_i1   1e+10   1.69e-06            0.0447 9.13e-05 0.000183             True           1            False
+comp_L2_R3_n0.01_i1   1e+09   0.000288             0.125 9.13e-05 0.000183             True           1            False
+comp_L2_R3_n0.01_i1   1e+10   0.000112            0.0473 9.13e-05 0.000183             True           1            False
+ comp_L2_R3_n0.1_i1   1e+09     0.0425             0.149 9.13e-05 0.000183             True           1            False
+ comp_L2_R3_n0.1_i1   1e+10    0.00504            0.0722 9.13e-05 0.000183             True           1            False
+   comp_L2_R4_n0_i1   1e+09      0.607             0.327        1        1            False     0.00101             True
+   comp_L2_R4_n0_i1   1e+10     0.0031           0.00103    0.894        1            False       0.121            False
+comp_L2_R4_n0.01_i1   1e+09      0.481             0.246    0.994        1            False     0.00701             True
+comp_L2_R4_n0.01_i1   1e+10    0.00945           0.00041    0.999        1            False      0.0022             True
+ comp_L2_R4_n0.1_i1   1e+09      0.499             0.285    0.987        1            False      0.0312             True
+ comp_L2_R4_n0.1_i1   1e+10     0.0186            0.0105    0.977        1            False      0.0312             True
+   comp_L3_R1_n0_i1   1e+09   2.72e-07            0.0592 9.13e-05 0.000183             True           1            False
+   comp_L3_R1_n0_i1   1e+10   1.96e-14           0.00973 9.13e-05 0.000183             True           1            False
+comp_L3_R1_n0.01_i1   1e+09   2.08e-05            0.0575 9.13e-05 0.000183             True           1            False
+comp_L3_R1_n0.01_i1   1e+10   1.44e-05           0.00864 9.13e-05 0.000183             True           1            False
+ comp_L3_R1_n0.1_i1   1e+09    0.00114            0.0514 9.13e-05 0.000183             True           1            False
+ comp_L3_R1_n0.1_i1   1e+10   0.000942            0.0127 9.13e-05 0.000183             True           1            False
+   comp_L3_R2_n0_i1   1e+09    0.00501             0.137 0.000657 0.000657             True           1            False
+   comp_L3_R2_n0_i1   1e+10    5.9e-05            0.0178 9.13e-05 0.000183             True           1            False
+comp_L3_R2_n0.01_i1   1e+09    0.00299             0.158 0.000291 0.000291             True           1            False
+comp_L3_R2_n0.01_i1   1e+10   0.000111            0.0235 9.13e-05 0.000183             True           1            False
+ comp_L3_R2_n0.1_i1   1e+09     0.0195             0.164  0.00181  0.00181             True           1            False
+ comp_L3_R2_n0.1_i1   1e+10     0.0023             0.033 9.13e-05 0.000183             True           1            False
+   comp_L3_R3_n0_i1   1e+09       0.21             0.762 9.13e-05 0.000183             True           1            False
+   comp_L3_R3_n0_i1   1e+10   0.000579             0.443 9.13e-05 0.000183             True           1            False
+comp_L3_R3_n0.01_i1   1e+09      0.228             0.739 9.13e-05 0.000183             True           1            False
+comp_L3_R3_n0.01_i1   1e+10   0.000915             0.426 9.13e-05 0.000183             True           1            False
+ comp_L3_R3_n0.1_i1   1e+09      0.225             0.752 9.13e-05 0.000183             True           1            False
+ comp_L3_R3_n0.1_i1   1e+10    0.00869             0.458 9.13e-05 0.000183             True           1            False
+   comp_L3_R4_n0_i1   1e+09      0.173              0.14    0.956    0.956            False       0.104            False
+   comp_L3_R4_n0_i1   1e+10     0.0461            0.0556    0.121    0.241            False       0.894            False
+comp_L3_R4_n0.01_i1   1e+09      0.126             0.158   0.0445    0.089            False           1            False
+comp_L3_R4_n0.01_i1   1e+10     0.0553            0.0571    0.236    0.236            False           1            False
+ comp_L3_R4_n0.1_i1   1e+09      0.173             0.143    0.981    0.981            False      0.0452             True
+ comp_L3_R4_n0.1_i1   1e+10     0.0839            0.0884    0.172    0.345            False       0.846            False
+   comp_L4_R1_n0_i1   1e+09      0.308             0.533 9.13e-05 0.000183             True           1            False
+   comp_L4_R1_n0_i1   1e+10      0.226             0.426 9.13e-05 0.000183             True           1            False
+comp_L4_R1_n0.01_i1   1e+09      0.312             0.534 0.000165 0.000183             True           1            False
+comp_L4_R1_n0.01_i1   1e+10       0.19             0.439 9.13e-05 0.000183             True           1            False
+ comp_L4_R1_n0.1_i1   1e+09      0.327             0.539 9.13e-05 0.000183             True           1            False
+ comp_L4_R1_n0.1_i1   1e+10      0.195             0.455 9.13e-05 0.000183             True           1            False
+   comp_L4_R2_n0_i1   1e+09     0.0955             0.168 0.000291  0.00033             True           1            False
+   comp_L4_R2_n0_i1   1e+10     0.0871             0.104 0.000165  0.00033             True           1            False
+comp_L4_R2_n0.01_i1   1e+09      0.105              0.17 9.13e-05 0.000183             True           1            False
+comp_L4_R2_n0.01_i1   1e+10     0.0823             0.102 0.000657 0.000657             True           1            False
+ comp_L4_R2_n0.1_i1   1e+09      0.104             0.165 9.13e-05 0.000183             True           1            False
+ comp_L4_R2_n0.1_i1   1e+10     0.0896             0.107  0.00181  0.00181             True           1            False
+   comp_L4_R3_n0_i1   1e+09      0.184             0.212   0.0106   0.0106             True           1            False
+   comp_L4_R3_n0_i1   1e+10      0.098             0.198 9.13e-05 0.000183             True           1            False
+comp_L4_R3_n0.01_i1   1e+09      0.183             0.214   0.0106   0.0106             True           1            False
+comp_L4_R3_n0.01_i1   1e+10      0.104             0.186 9.13e-05 0.000183             True           1            False
+ comp_L4_R3_n0.1_i1   1e+09      0.196             0.225 0.000291 0.000291             True           1            False
+ comp_L4_R3_n0.1_i1   1e+10      0.122             0.203 9.13e-05 0.000183             True           1            False
+   comp_L4_R4_n0_i1   1e+09      0.846              1.09   0.0606   0.0606            False           1            False
+   comp_L4_R4_n0_i1   1e+10     0.0908             0.316  0.00022  0.00044             True           1            False
+comp_L4_R4_n0.01_i1   1e+09          1             0.966    0.575    0.575            False        0.91            False
+comp_L4_R4_n0.01_i1   1e+10      0.108             0.325 9.13e-05 0.000183             True           1            False
+ comp_L4_R4_n0.1_i1   1e+09      0.926              1.05   0.0226   0.0226             True           1            False
+ comp_L4_R4_n0.1_i1   1e+10      0.142             0.353 9.13e-05 0.000183             True           1            False
+
+Reverse direction (reported only): a4_noread beats A4 at >= 1 budget on 5 of 48 tasks.
+A4 beats a4_noread at >= 1 budget on 33 of 48 planned tasks; needs 24 -> carried arm: a4 (reads credited)
+Descriptive: a4_noread beats trees_ro on 15 of 48, trees_ro beats a4_noread on 25.
+
+== R0b: a4 against A1 and ridge (12 PMLB sets) ==
+                  task  median_a4  median_a1        p  beats_a1  a1_beats  median_r2  ridge_median_r2  above_ridge
+              1027_ESL      0.316      0.304    0.808     False     False      0.847            0.854        False
+         227_cpu_small       10.3       13.5 0.000384      True     False      0.969            0.715         True
+       230_machine_cpu   2.81e+03   4.05e+03    0.339     False     False      0.875            0.819         True
+556_analcatdata_apnea2   1.11e+06   1.19e+06    0.339     False     False      0.869          -0.0138         True
+               561_cpu       5.11        472 0.000384      True     False          1            0.825         True
+            529_pollen       2.04        2.1  0.00566      True     False      0.793            0.794        False
+              503_wind       9.65       10.4   0.0226      True     False      0.787            0.763         True
+           225_puma8NH       10.1       10.3    0.106     False     False       0.68            0.354         True
+           197_cpu_act       7.29       15.2 9.13e-05      True     False      0.979            0.724         True
+     666_rmftsa_ladata       2.95        3.3    0.312     False     False      0.645             0.55         True
+               547_no2      0.343      0.318    0.764     False     False      0.429            0.472        False
+           560_bodyfat      0.422      0.338    0.485     False     False      0.994             0.98         True
+a4: beats A1 on 5 of 12 (needs 6), loses on 0 (at most 2); median test R2 above ridge on 9 of 12 (needs 9)
+
+R0b (a4) -> FAIL: Stage 1 is not run
+
+Median test R2 (ours: 10 splits, seed indices 10-19; SRBench: published, different splits and budgets, no rule):
+                          a1    a4  a4_noread  trees_ro  lightgbm  ridge  SRBench_FEAT  SRBench_LGBM  SRBench_MRGP  SRBench_Operon
+1027_ESL               0.851 0.847      0.853     0.851     0.823  0.854         0.865         0.846         0.338           0.858
+227_cpu_small          0.962 0.969      0.971     0.969     0.979  0.715         0.947         0.972         0.946           0.972
+230_machine_cpu        0.775 0.875      0.823     0.873     0.600  0.819         0.748         0.698         0.481           0.685
+556_analcatdata_apnea2 0.856 0.869      0.912     0.893     0.897 -0.014         0.884         0.194         0.533           0.857
+561_cpu                0.986 1.000      1.000     0.996     0.552  0.825         0.966         0.674         0.973           0.993
+529_pollen             0.789 0.793      0.793     0.794     0.763  0.794         0.784         0.758         0.311           0.784
+503_wind               0.770 0.787      0.789     0.783     0.793  0.763         0.768         0.784         0.738           0.783
+225_puma8NH            0.673 0.680      0.678     0.678     0.662  0.354         0.662         0.673         0.622           0.685
+197_cpu_act            0.956 0.979      0.980     0.979     0.985  0.724         0.969         0.978         0.957           0.981
+666_rmftsa_ladata      0.631 0.645      0.694     0.693     0.479  0.550         0.645         0.517        -2.478           0.660
+547_no2                0.458 0.429      0.485     0.487     0.551  0.472         0.525         0.593        -0.970           0.527
+560_bodyfat            0.995 0.994      0.987     0.990     0.944  0.980         0.988         0.967         0.972           0.997

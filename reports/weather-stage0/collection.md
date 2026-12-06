@@ -92,3 +92,7 @@ Before it: 144 mkampo elements running (0a); 4 `final.parquet` in `results/stage
 | 2871996 | `qsub -t 1-480 -tc 20 -v CONFIG=configs/weather/stage0_public.yaml,COUNT=1,OUT=results/stage0_public scripts/ceres/runs.sge` (0b; elements 81, 201, 321, 441 skip their finished run) | 2026-12-05 19:34:51 | b81f11b | Claude (Opus) |
 
 Baselines (rag-server, 5 Dec, lightgbm 4.7.0): `make_weather_stage0.py baselines` wrote `reports/weather-stage0/baselines.csv`, 240 rows (ridge and LightGBM, 12 sets × 10 seeds). Not read.
+
+## Completion
+
+0a arrays (2871993, 2871994, 2871995) finished by 23:15 UTC 5 Dec; 0b array (2871996) by 03:55 UTC 6 Dec. All 95 + 95 + 95 + 480 elements `failed` 0 and `exit_status` 0; every log with `[openblas: Haswell]`, none with `Traceback`, `Error` or `Killed`. `results/stage0_isolation`: 2,880 `final.parquet`; `results/stage0_public`: 480. CPU-hours (sum of `ru_wallclock`): 0a arrays 116.9 + 74.4 + 65.6, 0b 157.4; Stage 0 in all about 453 (with tuning 34.4, test and timing elements about 4). Rsynced to rag-server. `make_weather_stage0.py test --results results/stage0_isolation --public results/stage0_public`: output in `reports/weather-stage0/test.txt`.
