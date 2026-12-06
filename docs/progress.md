@@ -1,6 +1,18 @@
 # Progress
 
-## 5 December 2026 (latest) — Stage 0 reproduction check tripped; cause and decision (Fable)
+## 6 December 2026 (latest) — weather Stage 0 read: R0a carries A4, R0b FAIL; the weather line stops (Fable)
+
+Decided by Claude (Fable) on Michael's delegation of 5 December ("let Fable decide on everything"). Stage 0 is complete (3,360 runs, all clean, about 453 CPU-hours against 1,300 allowed; `reports/weather-stage0/`). Rules R0a and R0b applied as written (`test.txt`, 5072244).
+
+- **R0a.** A4 beats `a4_noread` on 33 of 48 tasks (24 needed); the reverse on 5, all at R = 4. A4 is carried and the reads are credited. Descriptive: `a4_noread` beats `trees_ro` on 15, `trees_ro` beats `a4_noread` on 25.
+- **R0b: FAIL.** A4 beats A1 on 5 of 12 PMLB sets (6 needed) and loses on 0; its median test R² is above ridge on 9 of 12 (9 needed). The nearest non-win is 225_puma8NH, p = 0.106. The plan has no near-miss clause; the rule is not relaxed.
+- **What follows, from the plan.** Stage 1 is not run. The NOAA data is not needed. No weather plan with another arm is proposed: `a4_noread` and `trees_ro` would have met R0b's marks (7 and 6 of 12 against A1, descriptive recount), but the carried arm was fixed by R0a before the sets were read, and choosing another now would be a retry of a failed rule.
+- **Reading (descriptive).** The reads help on layered synthetic targets, more with depth (A4's wins by level: 5, 7, 9 and 12 of 12), and A4 beats `trees_ro` on 37 of 48 on the fresh instance (34 on instance 0). On the 12 real sets the reads add nothing (A4 beats `a4_noread` on 0, the reverse on 1); the readout does: each readout arm beats A1 on 5–7 sets and loses on none, and A4 has a higher median R² than LightGBM on 7 of 12. The recounts were Fable's, from the raw runs, and were re-derived by Claude (Opus): `reports/weather-stage0/recount.py` and `recount.txt`.
+- **Predictions.** R0a "three in four": right. R0b "two in five, part (i) the hard one": right.
+- **Next.** The screening write-up, now with Stage 0: a matched-compute attribution study (readout, not hierarchy; reads help only on layered targets). No method novelty is claimed. It waits on the MMTGP paper (does it have the no-reads ablation?). No new experiment is planned or approved.
+- **To disclose in the write-up:** instance 1 used; the OpenBLAS fix; `a4_noread` tuned on 3 tasks, A4 on 4; the five cached sets chosen at G1; all 480 public runs record `git_dirty` True, because `git status --porcelain` counts the untracked file `Should` in the CERES checkout (the only entry in its `git status`; `lmgp/run/runner.py:155`).
+
+## 5 December 2026 — Stage 0 reproduction check tripped; cause and decision (Fable)
 
 - **Result.** A1 and A4 reproduced exactly at 9775d76. `trees_ro` (s000, 1e9) did not: it differed in the last digit from generation 0 and then drifted (evals 36,370 against 36,384; test MSE equal to 12 digits). Nothing else was submitted.
 - **Cause (to be confirmed by one job).** CERES has two CPU classes: compute-0-36 to 0-41 (AVX2 only) and the rest (AVX-512). `env.sh` switches off numpy's CPU-specific code but not OpenBLAS's, which picks its kernels by CPU. The `trees_ro` original ran on compute-0-37 and the rerun on compute-0-34, across classes. A1 and A4 were rerun within one class, so their identity shows the code is unchanged but does not test this. Every arm uses BLAS (linear scaling's dot products, the readout's solve). The claim in `docs/CERES.md` that a run gives the same result on every node was wrong.

@@ -1,0 +1,12 @@
+A4>noread wins by level {'L1': 5, 'L2': 7, 'L3': 9, 'L4': 12}
+reverse tasks ['comp_L1_R4_n0_i1', 'comp_L2_R4_n0.01_i1', 'comp_L2_R4_n0.1_i1', 'comp_L2_R4_n0_i1', 'comp_L3_R4_n0.1_i1']
+A4 wins by R {'R1': 9, 'R2': 11, 'R3': 10, 'R4': 3}
+A4 beats trees_ro (0a): 37 reverse: 6
+R0b-style a4: beats A1 5, loses 0, above ridge 9, pass False
+R0b-style a4_noread: beats A1 7, loses 0, above ridge 10, pass True
+R0b-style trees_ro: beats A1 6, loses 0, above ridge 11, pass True
+public A4 beats noread: 0 reverse: ['197_cpu_act']
+a4 vs LightGBM (test MSE): beats 6, loses 3, neither 3
+a4_noread vs LightGBM (test MSE): beats 6, loses 3, neither 3
+A4 median R2 above LightGBM on 7 of 12
+noread >= A4 median R2 on 9 of 12
